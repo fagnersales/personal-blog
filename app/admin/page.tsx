@@ -1,30 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ConvexReactClient } from "convex/react";
 import { useQuery, useMutation } from "convex/react";
-import { ConvexProviderWithClerk } from "convex/react-clerk";
-import { ClerkProvider, SignInButton, useAuth, useUser } from "@clerk/nextjs";
 import { api } from "../../convex/_generated/api";
 import { Id, Doc } from "../../convex/_generated/dataModel";
+import { SignInButton, useUser } from "@clerk/nextjs";
 import Link from "next/link";
 import TiptapEditor from "../../components/TiptapEditor";
-
-const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 type Post = Doc<"posts">;
 
 export default function AdminPage() {
-  return (
-    <ClerkProvider>
-      <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
-        <AdminContent />
-      </ConvexProviderWithClerk>
-    </ClerkProvider>
-  );
-}
-
-function AdminContent() {
   const { isSignedIn, isLoaded } = useUser();
   const posts = useQuery(api.posts.listAll);
   const createPost = useMutation(api.posts.create);
